@@ -414,6 +414,8 @@ from pruebas_detector import PRUEBAS as PRUEBAS_DETECTOR
 PRUEBAS += PRUEBAS_DETECTOR
 from pruebas_compatibilidad import PRUEBAS as PRUEBAS_COMPATIBILIDAD
 PRUEBAS += PRUEBAS_COMPATIBILIDAD
+from pruebas_subtitulos import PRUEBAS as PRUEBAS_SUBTITULOS   # borde de fondo de los subtítulos (#6)
+PRUEBAS += PRUEBAS_SUBTITULOS
 
 
 def main():
