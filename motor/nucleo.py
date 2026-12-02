@@ -440,6 +440,9 @@ class EscenaEstudio(Scene):
             if virtual:
                 self.renderer.time = fin
     sub_y = 1.15            # altura de los subtítulos; cámbiala al cambiar de escenario
+    sub_borde = FONDO       # color del borde de fondo de los subtítulos; si la escena dibuja su
+                            # propio fondo oscuro (p. ej. azul oscuro), ponlo a ese color para que
+                            # el borde no se vea como un halo negro alrededor de las letras
 
     def setup(self):
         # Reloj: self.t es el tiempo real del video, leído de renderer.time (avanza con cada fotograma
@@ -773,7 +776,7 @@ class EscenaEstudio(Scene):
                     txt[ini:ini + len(textos[j])].set_color(claves.get(p["w"].lower().strip("¿?¡!.,"), AMBAR))
                     if txt.width > 7.6:
                         txt.scale_to_fit_width(7.6)
-                    txt.set_stroke(FONDO, width=14, background=True)
+                    txt.set_stroke(self.sub_borde, width=14, background=True)
                     fin = bl[j + 1]["t"] if j + 1 < len(bl) else p["t"] + p["d"] + 0.18
                     eventos.append((p["t"], fin, txt))
         # Todos los textos existen desde el inicio, aparcados fuera de cuadro; el activo se trae a su sitio.
